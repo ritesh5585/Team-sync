@@ -3,10 +3,11 @@ import DashboardLayout from "../layouts/DashboardLayout";
 import AuthLayouts from "../layouts/AuthLayouts";
 import Login from "../../features/auth/pages/Login";
 import Register from "../../features/auth/pages/Register";
-import Home from "../../features/dashboard/pages/Home";
 import { useDispatch } from "react-redux";
 import { useEffect } from "react";
 import { currentLoggedEmployee } from "../../features/auth/state/auth/authAction";
+import PublicRoutes from "../protectedRoutes/PublicRoutes";
+import ProtectedRoutes from "../protectedRoutes/ProtectedRoutes";
 
 const AppRouter = () => {
   let dispatch = useDispatch();
@@ -20,18 +21,18 @@ const AppRouter = () => {
 
   let router = createBrowserRouter([
     {
-      path: "",
-      element: <AuthLayouts />,
+      path: "/",
+      element: <PublicRoutes />,
       children: [
-        { path: "", element: <Navigate to="/login" replace /> },
+        { path: "", element: <AuthLayouts /> },
         { path: "login", element: <Login /> },
         { path: "register", element: <Register /> },
       ],
     },
     {
       path: "/home",
-      element: <DashboardLayout />,
-      children: [{ path: "", element: <Home /> }],
+      element: <ProtectedRoutes />,
+      children: [{ path: "", element: <DashboardLayout /> }],
     },
   ]);
   return <RouterProvider router={router} />;
