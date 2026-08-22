@@ -1,4 +1,5 @@
 import { createBrowserRouter, Navigate, RouterProvider } from "react-router";
+import { useSelector } from "react-redux";
 import DashboardLayout from "../layouts/DashboardLayout";
 import AuthLayouts from "../layouts/AuthLayouts";
 import Login from "../../features/auth/pages/Login";
@@ -11,6 +12,7 @@ import ProtectedRoutes from "../protectedRoutes/ProtectedRoutes";
 
 const AppRouter = () => {
   let dispatch = useDispatch();
+  let { mode } = useSelector((state) => state.theme);
 
   // used to save the user on refresh . user will not logged out after refresh
   useEffect(() => {
@@ -19,13 +21,17 @@ const AppRouter = () => {
     })();
   }, []);
 
+  useEffect(() => {
+    document.documentElement.classList.toggle("light", mode === "light");
+  }, [mode]);
+
   let router = createBrowserRouter([
     {
       path: "/",
       element: <PublicRoutes />,
       children: [
         { path: "", element: <AuthLayouts /> },
-        { path: "login", element: <Login /> },
+        { path: "", element: <Login /> },
         { path: "register", element: <Register /> },
       ],
     },
