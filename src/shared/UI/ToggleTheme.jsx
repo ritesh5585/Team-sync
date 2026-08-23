@@ -19,7 +19,11 @@ const ToggleTheme = () => {
       aria-label={`Switch to ${isLight ? "dark" : "light"} theme`}
       title={`Switch to ${isLight ? "dark" : "light"} theme`}
     >
-      {isLight ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
+      {isLight ? (
+        <Moon size={18} aria-hidden="true" />
+      ) : (
+        <Sun size={18} aria-hidden="true" />
+      )}
     </button>
   );
 };

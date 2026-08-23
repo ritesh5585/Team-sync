@@ -61,7 +61,7 @@ const Login = () => {
         </div>
 
         <button
-          className="h-11 w-full rounded-md bg-[#2468c7] text-sm font-semibold text-white transition-colors hover:bg-[#2e78dc]"
+          className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-sm font-semibold transition-all duration-200 shadow-md shadow-purple-600/10 hover:shadow-purple-600/20 active:scale-[0.98]"
           type="submit"
         >
           Login

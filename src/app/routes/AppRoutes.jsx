@@ -9,9 +9,11 @@ import { useEffect } from "react";
 import { currentLoggedEmployee } from "../../features/auth/state/auth/authAction";
 import PublicRoutes from "../protectedRoutes/PublicRoutes";
 import ProtectedRoutes from "../protectedRoutes/ProtectedRoutes";
+import Home from "../../features/dashboard/pages/Home";
 
 const AppRouter = () => {
   let dispatch = useDispatch();
+
   let { mode } = useSelector((state) => state.theme);
 
   // used to save the user on refresh . user will not logged out after refresh
@@ -27,18 +29,43 @@ const AppRouter = () => {
 
   let router = createBrowserRouter([
     {
+      path: "*",
+      element: <DashboardLayout />,
+    },
+    {
       path: "/",
       element: <PublicRoutes />,
       children: [
-        { path: "", element: <AuthLayouts /> },
-        { path: "", element: <Login /> },
-        { path: "register", element: <Register /> },
+        {
+          path: "",
+          element: <AuthLayouts />,
+          children: [
+            {
+              path: "",
+              element: <Navigate to="/login" replace />,
+            },
+            {
+              path: "login",
+              element: <Login />,
+            },
+            {
+              path: "register",
+              element: <Register />,
+            },
+          ],
+        },
       ],
     },
     {
       path: "/home",
       element: <ProtectedRoutes />,
-      children: [{ path: "", element: <DashboardLayout /> }],
+      children: [
+        {
+          path: "",
+          element: <DashboardLayout />,
+          children: [{ path: "", element: <Home /> }],
+        },
+      ],
     },
   ]);
   return <RouterProvider router={router} />;
