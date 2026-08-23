@@ -9,7 +9,10 @@ import { useEffect } from "react";
 import { currentLoggedEmployee } from "../../features/auth/state/auth/authAction";
 import PublicRoutes from "../protectedRoutes/PublicRoutes";
 import ProtectedRoutes from "../protectedRoutes/ProtectedRoutes";
-import Home from "../../features/dashboard/pages/Home";
+import { commonRoutes } from "./commonRoutes";
+import RoleBaseRoute from "../protectedRoutes/RoleBaseRoutes";
+import { adminRoutes } from "../routes/adminRoutes";
+import { employeeRoutes } from "../routes/employeeRoutes";
 
 const AppRouter = () => {
   let dispatch = useDispatch();
@@ -63,7 +66,17 @@ const AppRouter = () => {
         {
           path: "",
           element: <DashboardLayout />,
-          children: [{ path: "", element: <Home /> }],
+          children: [
+            ...commonRoutes,
+            {
+              element: <RoleBaseRoute allowedRoles={"admin"} />,
+              children: adminRoutes,
+            },
+            {
+              element: <RoleBaseRoute allowedRoles={"employee"} />,
+              children: employeeRoutes,
+            },
+          ],
         },
       ],
     },
