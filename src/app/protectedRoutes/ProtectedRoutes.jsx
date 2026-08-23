@@ -7,7 +7,7 @@ const ProtectedRoutes = () => {
     let {employee, isLoading} = useSelector((state)=>state.auth)
     if(isLoading) return <h1>Loading..</h1>
 
-    if(!employee) return <Navigate to={"/home"}/>
+    if(!employee) return <Navigate to={"/login"}/>
 
   return <Outlet/>
 }

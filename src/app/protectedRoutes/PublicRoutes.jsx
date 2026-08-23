@@ -5,14 +5,10 @@ import { Navigate, Outlet } from "react-router";
 
 const PublicRoutes = () => {
 
-    const { user } = useSelector((state) => state.auth);
     const {employee, isLoading} = useSelector((state) => state.auth);
-    
-    if (user) {
-    return <Navigate to="/home" replace />;
-  }
+
   if(isLoading) return <h1>Loading...</h1>
-  if(employee) return <Navigate to={"/"}/>
+  if(employee) return <Navigate to={"/home"}/>
   return <Outlet />;
 };
 
