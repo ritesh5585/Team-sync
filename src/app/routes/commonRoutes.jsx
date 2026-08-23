@@ -15,4 +15,4 @@ import Setting from "../../features/settings/ui/pages/Setting.jsx";
     path: "setting",
     element: <Setting />,
   },
-];
+]; 

@@ -1,6 +1,6 @@
 import axios from "axios";
 
-export const axiosinstance = axios.create({
+export let axiosinstance = axios.create({
     baseURL: "https://team-sync-backend-n78w.onrender.com/api",
     withCredentials: true
 })
@@ -17,11 +17,9 @@ axiosinstance.interceptors.response.use(
                 await axiosinstance.get("/auth/get-accessToken");
                 return axiosinstance(originalReq);
             } catch (err) {
-                window.location.href = "/login";
+                window.location.href = "/";
                 return Promise.reject(err);
             }
         }
-
-        return Promise.reject(error);
     }
 )

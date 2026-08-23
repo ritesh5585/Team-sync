@@ -1,22 +1,16 @@
 import React from "react";
+import { useSelector } from "react-redux";
 import { NavLink } from "react-router";
 import {
-  LayoutDashboard,
-  CheckSquare,
-  Users,
-  MessageSquare,
-  Settings,
-  Plus,
-} from "lucide-react";
+  adminNavigations,
+  employeeNavigations,
+} from "../../../../shared/UI/constants/Navigations";
+import { Plus } from "lucide-react";
 
 const Aside = () => {
-  const menuItems = [
-    { name: "Dashboard", icon: LayoutDashboard, path: "/home" },
-    { name: "Tasks", icon: CheckSquare, path: "/home/tasks" },
-    { name: "Team", icon: Users, path: "/home/team" },
-    { name: "Chat", icon: MessageSquare, path: "/home/chat" },
-    { name: "Settings", icon: Settings, path: "/home/settings" },
-  ];
+  let { employee } = useSelector((state) => state.auth);
+  let menuItems =
+    employee?.role === "admin" ? adminNavigations : employeeNavigations;
 
   return (
     <aside className="w-[260px] bg-[var(--bg-surface)] border-r border-[var(--border-color)] flex flex-col h-screen transition-colors duration-300">
