@@ -1,11 +1,16 @@
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import AppRouter from './app/routes/AppRoutes.jsx'
-import { Provider } from 'react-redux'
-import {store} from "./app/Store.jsx"
+import { createRoot } from "react-dom/client";
+import "./index.css";
+import AppRouter from "./app/routes/AppRoutes.jsx";
+import { Provider } from "react-redux";
+import { store } from "./app/Store.jsx";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
-createRoot(document.getElementById('root')).render(
-  <Provider store={store}>
-    <AppRouter />
-  </Provider>,
-)
+let queryClient = new QueryClient();
+
+createRoot(document.getElementById("root")).render(
+  <QueryClientProvider client={queryClient}>
+    <Provider store={store}>
+      <AppRouter />
+    </Provider>
+  </QueryClientProvider>,
+);

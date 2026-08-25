@@ -1,9 +1,11 @@
-import React from 'react'
+import React from "react";
 
 const Task = () => {
   return (
-    <div>Task</div>
-  )
-}
+    <div>
+      <h1>Task page for admin</h1>
+    </div>
+  );
+};
 
-export default Task
+export default Task;
